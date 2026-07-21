@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Firstlight — Morning Ticket Triage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="#"><span class="brand-mark">f</span><span>firstlight</span></a>
+        <nav>
+          <a class="nav-link active" href="#queue"><span>⌘</span> Morning queue <b>24</b></a>
+          <a class="nav-link" href="#inbox"><span>□</span> All tickets</a>
+          <a class="nav-link" href="#saved"><span>☆</span> Saved views</a>
+        </nav>
+        <div class="sidebar-label">DEPARTMENTS</div>
+        <div class="departments" id="departmentNav"></div>
+        <div class="sidebar-foot">
+          <div class="mini-avatar">AM</div>
+          <div><strong>Alex Morgan</strong><small>Support specialist</small></div>
+          <button aria-label="Account options">•••</button>
+        </div>
+      </aside>
+
+      <main>
+        <header>
+          <div class="breadcrumb">INBOX <span>/</span> MORNING QUEUE</div>
+          <div class="header-actions"><button class="icon-button" aria-label="Notifications">♧</button><button class="avatar">AM</button></div>
+        </header>
+
+        <section class="hero">
+          <div>
+            <p class="eyebrow">TUESDAY, OCTOBER 14</p>
+            <h1>Good morning, Alex.</h1>
+            <p class="lede">Your overnight tickets are sorted and ready for a thoughtful first pass.</p>
+          </div>
+          <div class="sync-card"><span class="sync-dot"></span><div><b>Inbox synced</b><small>Last updated 8:42 AM</small></div><button class="refresh" id="refreshButton" aria-label="Refresh tickets">↻</button></div>
+        </section>
+
+        <section class="summary" aria-label="Ticket summary">
+          <div class="summary-card"><span class="summary-icon coral">!</span><div><strong id="urgentCount">5</strong><span>Need attention</span></div><i>↑ 2 since yesterday</i></div>
+          <div class="summary-card"><span class="summary-icon blue">⌁</span><div><strong>24</strong><span>New tickets</span></div><i>Across 5 departments</i></div>
+          <div class="summary-card"><span class="summary-icon gold">✓</span><div><strong>18</strong><span>Resolved yesterday</span></div><i>+12% this week</i></div>
+        </section>
+
+        <section class="toolbar">
+          <div class="sort-wrap"><label for="sort">SORT BY</label><select id="sort"><option value="priority">Priority: high to low</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div>
+          <div class="toolbar-right"><label class="search"><span>⌕</span><input id="search" placeholder="Search tickets" /></label><button class="filter-button" id="filterButton">☷ Filters <span id="filterCount"></span></button></div>
+        </section>
+
+        <div class="filter-panel" id="filterPanel" hidden>
+          <span>Show:</span><button class="chip selected" data-filter="all">All priorities</button><button class="chip" data-filter="urgent">Urgent only</button><button class="chip" data-filter="high">High priority</button>
+        </div>
+
+        <section class="queue" id="queue">
+          <div class="queue-heading"><div><h2>Sorted by department</h2><p id="queueSubtitle">24 new tickets across your teams</p></div><button class="expand-button" id="collapseAll">Collapse all <span>⌃</span></button></div>
+          <div id="departmentQueues"></div>
+        </section>
+      </main>
+    </div>
+    <template id="ticketTemplate">
+      <article class="ticket">
+        <button class="check" aria-label="Mark ticket as complete"></button>
+        <div class="ticket-main"><div class="ticket-top"><span class="priority"></span><h3></h3><time></time></div><p></p><div class="ticket-meta"><span class="requester"></span><span>·</span><span class="ticket-id"></span></div></div>
+        <button class="more" aria-label="More ticket options">•••</button>
+      </article>
+    </template>
+    <script src="app.js"></script>
+  </body>
+</html>
