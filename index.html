@@ -8,6 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <style>
+      .notify{display:none;align-self:center;border:1px solid #b8d1cf;background:#eef7f6;color:#286b69;border-radius:5px;padding:6px 9px;font:600 11px "DM Sans";cursor:pointer}.ticket.done .notify{display:inline-block}.notify.sent{border-color:#d6dfdc;background:#f5f7f6;color:#697473}.toast{position:fixed;right:28px;bottom:28px;z-index:10;transform:translateY(12px);opacity:0;pointer-events:none;max-width:330px;background:#18333a;color:#fff;border-radius:8px;padding:13px 16px;font-size:12px;box-shadow:0 10px 28px #10282f42;transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translateY(0)}
+    </style>
   </head>
   <body>
     <div class="shell">
@@ -67,9 +70,11 @@
       <article class="ticket">
         <button class="check" aria-label="Mark ticket as complete"></button>
         <div class="ticket-main"><div class="ticket-top"><span class="priority"></span><h3></h3><time></time></div><p></p><div class="ticket-meta"><span class="requester"></span><span>·</span><span class="ticket-id"></span></div></div>
+        <button class="notify" aria-label="Notify requester">Notify</button>
         <button class="more" aria-label="More ticket options">•••</button>
       </article>
     </template>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="app.js"></script>
   </body>
 </html>
