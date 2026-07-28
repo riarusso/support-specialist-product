@@ -19,9 +19,22 @@ function parseCSV(csvText) {
   });
 }
 
-function renderTickets(tickets) {
+const priorityOrder = { 'Critical': 0, 'High': 1, 'Medium': 2, 'Low': 3 };
+
+function sortByPriority(tickets) {
+  return [...tickets].sort((a, b) =>
+    (priorityOrder[a['Ticket Priority']] ?? 4) - (priorityOrder[b['Ticket Priority']] ?? 4)
+  );
+}
+
+function renderTickets(statusFilter = 'Open') {
+  const filtered = allTickets.filter(t =>
+    statusFilter === 'All' ? true : t['Ticket Status'] === statusFilter
+  );
+  const sorted = sortByPriority(filtered);
+
   const departments = {};
-  tickets.forEach(t => {
+  sorted.forEach(t => {
     const dept = t['Ticket Type'] || 'General';
     if (!departments[dept]) departments[dept] = [];
     departments[dept].push(t);
@@ -34,7 +47,6 @@ function renderTickets(tickets) {
 
   Object.entries(departments).forEach(([dept, deptTickets]) => {
     navContainer.innerHTML += `<a class="nav-link" href="#${dept}">${dept} <b>${deptTickets.length}</b></a>`;
-
     const section = document.createElement('div');
     section.innerHTML = `<h3>${dept}</h3>`;
     deptTickets.forEach(t => {
@@ -51,10 +63,19 @@ function renderTickets(tickets) {
   });
 
   document.getElementById('urgentCount').textContent =
-    tickets.filter(t => t['Ticket Priority'] === 'Critical').length;
+    filtered.filter(t => t['Ticket Priority'] === 'Critical').length;
 }
+
+// Tab switching
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const status = link.textContent.includes('Resolved') ? 'Closed' : 'Open';
+    renderTickets(status);
+  });
+});
 
 loadTickets().then(tickets => {
   allTickets = tickets;
-  renderTickets(tickets);
+  renderTickets('Open');
 });

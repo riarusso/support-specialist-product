@@ -1,0 +1,67 @@
+Last login: Mon Jul 27 11:57:09 on ttys002
+queenria@Queen-Rias-MacBook-Pro ~ % pwd
+/Users/queenria
+queenria@Queen-Rias-MacBook-Pro ~ % ./run-local.sh
+zsh: no such file or directory: ./run-local.sh
+queenria@Queen-Rias-MacBook-Pro ~ % cd "path/to'support specialist product" ./run-local.sh
+cd: string not in pwd: path/to'support specialist product
+queenria@Queen-Rias-MacBook-Pro ~ % cd /Users/queenria/Desktop/support-specialist-product
+queenria@Queen-Rias-MacBook-Pro support-specialist-product % ./run-local.sh
+Firstlight is running at http://localhost:4173
+Press Ctrl+C to stop the server.
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 1297, in <module>
+    test(
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 1252, in test
+    with ServerClass(addr, HandlerClass) as httpd:
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 452, in __init__
+    self.server_bind()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 1295, in server_bind
+    return super().server_bind()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 138, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 466, in server_bind
+    self.socket.bind(self.server_address)
+OSError: [Errno 48] Address already in use
+queenria@Queen-Rias-MacBook-Pro support-specialist-product % ./run-local.sh 5000
+Firstlight is running at http://localhost:5000
+Press Ctrl+C to stop the server.
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 1297, in <module>
+    test(
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 1252, in test
+    with ServerClass(addr, HandlerClass) as httpd:
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 452, in __init__
+    self.server_bind()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 1295, in server_bind
+    return super().server_bind()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 138, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 466, in server_bind
+    self.socket.bind(self.server_address)
+OSError: [Errno 48] Address already in use
+queenria@Queen-Rias-MacBook-Pro support-specialist-product % lsof -ti:4173,5000,8000 | xargs kill -9
+queenria@Queen-Rias-MacBook-Pro support-specialist-product % ./run-local.sh 5001
+Firstlight is running at http://localhost:5001
+Press Ctrl+C to stop the server.
+Serving HTTP on :: port 5001 (http://[::]:5001/) ...
+::1 - - [28/Jul/2026 15:09:09] "GET / HTTP/1.1" 200 -
+::1 - - [28/Jul/2026 15:09:09] "GET /styles.css HTTP/1.1" 200 -
+::1 - - [28/Jul/2026 15:09:09] "GET /app.js HTTP/1.1" 200 -
+::1 - - [28/Jul/2026 15:09:09] "GET /customer_support_tickets.csv HTTP/1.1" 200 -
+::1 - - [28/Jul/2026 15:09:11] code 404, message File not found
+::1 - - [28/Jul/2026 15:09:11] "GET /favicon.ico HTTP/1.1" 404 -
+::1 - - [28/Jul/2026 15:10:05] "GET / HTTP/1.1" 304 -
+::1 - - [28/Jul/2026 15:10:09] "GET /app.js HTTP/1.1" 304 -
+git add .
+git commit -m "connect app to real ticket data from CSV"
+git push 
+
